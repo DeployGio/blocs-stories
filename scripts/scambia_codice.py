@@ -24,7 +24,7 @@ r = requests.post("https://oauth2.googleapis.com/token", data={
     "client_secret": os.environ["YT_CLIENT_SECRET"],
     "code": code,
     "grant_type": "authorization_code",
-    "redirect_uri": "http://localhost:8080",
+    "redirect_uri": os.environ.get("YT_REDIRECT_URI", "https://developers.google.com/oauthplayground"),  # l'URI registrato nel client Google "blox-serie"
 }, timeout=30)
 if r.status_code != 200:
     print("Errore da Google:", r.json().get("error"), "-", r.json().get("error_description"))
