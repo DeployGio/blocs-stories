@@ -1,0 +1,17 @@
+# BLOCS STORIES = repo del canale (Gio 21/12): solo collegamento e pubblicazione.
+# I video li fa il motore 3D (DeployGio/Motore-3D, ex blox-serie), render sul PC di Gio.
+# NIENTE AUTOMATICO: nessun video del giorno, nessuna uscita fissa. Si pubblica solo a mano, col sì di Gio.
+
+canale:
+  lingua: "it"
+
+video:
+  fuso_orario: "Europe/Zurich"
+  orari: ["12:00"]              # solo orario PROPOSTO quando Gio pubblica a mano
+  privacy: "public"            # predefinita: public / unlisted / private
+  categoria_youtube: 24        # 24 = Intrattenimento
+  tag_base: ["shorts"]
+  contenuto_sintetico: false
+
+# TikTok via Buffer: nome del canale TikTok come appare su Buffer. Vuoto = TikTok spento (da collegare).
+tiktok_buffer_canale: ""
