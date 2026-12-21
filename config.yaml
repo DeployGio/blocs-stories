@@ -14,4 +14,4 @@ video:
   contenuto_sintetico: false
 
 # TikTok via Buffer: nome del canale TikTok come appare su Buffer. Vuoto = TikTok spento (da collegare).
-tiktok_buffer_canale: ""
+tiktok_buffer_canale: "Story blocks channel"   # nome del canale TikTok su Buffer (Gio 21/12)

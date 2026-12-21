@@ -60,12 +60,16 @@ def canali(org: str) -> list[dict]:
 
 
 def trova_canale(org: str, voluto: str) -> str:
-    v = voluto.lower()
+    # confronto tollerante: maiuscole, spazi, @ e punteggiatura non contano ("Story blocks channel" = "@storyblockschannel")
+    norm = lambda x: re.sub(r"[^a-z0-9]", "", (x or "").lower())
+    v = norm(voluto); trovati = []
     for c in canali(org):
-        nomi = (c["id"].lower(), (c.get("name") or "").lower(), (c.get("displayName") or "").lower())
-        if (c.get("service") or "").lower() == "tiktok" and v in nomi:
+        if (c.get("service") or "").lower() != "tiktok":
+            continue
+        trovati.append(c.get("displayName") or c.get("name") or c["id"])
+        if v in (norm(c["id"]), norm(c.get("name")), norm(c.get("displayName"))):
             return c["id"]
-    raise RuntimeError(f"canale TikTok '{voluto}' non trovato su Buffer (controlla il nome in config.yaml)")
+    raise RuntimeError(f"canale TikTok '{voluto}' non trovato su Buffer. Canali TikTok trovati: {trovati}")
 
 
 def carica_video(org: str, video: Path) -> str:
