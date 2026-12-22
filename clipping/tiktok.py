@@ -17,6 +17,8 @@ import time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import subprocess
+
 import requests
 
 from .config import load_config
@@ -97,11 +99,26 @@ def carica_video(org: str, video: Path) -> str:
     return asset
 
 
-def pubblica(canale: str, asset: str, testo: str, quando: str | None = None) -> str:
+def con_copertina(video: Path, copertina: Path) -> tuple[Path, int]:
+    """TikTok via Buffer non accetta un'immagine di copertina, solo un istante del video (thumbnailOffset).
+    Si aggiunge la copertina in fondo per 0,6 s (come Mappamondo e clipping) e si punta lì."""
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(video)],
+                               capture_output=True, text=True, check=True).stdout.strip())
+    out = video.with_name(video.stem + "_tiktok.mp4")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(video), "-loop", "1", "-t", "0.6", "-i", str(copertina),
+                    "-f", "lavfi", "-t", "0.6", "-i", "anullsrc=r=48000:cl=stereo", "-filter_complex",
+                    "[0:v]scale=1080:1920,setsar=1,fps=30,format=yuv420p[v];[1:v]scale=1080:1920:force_original_aspect_ratio=increase,"
+                    "crop=1080:1920,setsar=1,fps=30,format=yuv420p[c];[0:a]aresample=48000,aformat=channel_layouts=stereo[a];"
+                    "[v][a][c][2:a]concat=n=2:v=1:a=1[ov][oa]", "-map", "[ov]", "-map", "[oa]", "-c:v", "libx264", "-crf", "18",
+                    "-preset", "medium", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)], check=True)
+    return out, int((dur + 0.3) * 1000)
+
+
+def pubblica(canale: str, asset: str, testo: str, quando: str | None = None, offset: int = 1500) -> str:
     modo = f"mode: customScheduled, dueAt: {json.dumps(quando)}" if quando else "mode: shareNow"
     m = ("mutation { createPost(input: {text: %s, channelId: %s, schedulingType: automatic, %s, "
-         "assets: [{video: {id: %s, metadata: {thumbnailOffset: 1500}}}]}) { ... on PostActionSuccess { post { id } } "
-         "... on MutationError { message } } }") % (json.dumps(testo), json.dumps(canale), modo, json.dumps(asset))
+         "assets: [{video: {id: %s, metadata: {thumbnailOffset: %d}}}]}) { ... on PostActionSuccess { post { id } } "
+         "... on MutationError { message } } }") % (json.dumps(testo), json.dumps(canale), modo, json.dumps(asset), offset)
     d = _gql(m)["createPost"]
     if d.get("message"):
         raise RuntimeError(f"Buffer createPost: {d['message']}")
@@ -114,6 +131,7 @@ def main() -> None:
     ap.add_argument("--titolo", default="")
     ap.add_argument("--tag", default="")
     ap.add_argument("--ora", default="")
+    ap.add_argument("--copertina", default="", help="immagine di copertina (facoltativa)")
     a = ap.parse_args()
     video = Path(a.file)
     if not video.is_file():
@@ -121,10 +139,10 @@ def main() -> None:
     cfg = load_config()
     from .carica import _quando
     when = _quando(a.ora, ZoneInfo(cfg["video"].get("fuso_orario", "Europe/Zurich"))) if a.ora.strip() else None
-    manda(video, a.titolo, a.tag, when)
+    manda(video, a.titolo, a.tag, when, Path(a.copertina) if a.copertina.strip() else None)
 
 
-def manda(video: Path, titolo: str, tag: str = "", when=None) -> None:
+def manda(video: Path, titolo: str, tag: str = "", when=None, copertina: Path | None = None) -> None:
     """Manda il video al canale TikTok su Buffer, subito o all'ora `when` (stessa di YouTube)."""
     voluto = canale_scelto(load_config())
     if not voluto:
@@ -134,9 +152,12 @@ def manda(video: Path, titolo: str, tag: str = "", when=None) -> None:
         print("TikTok spento: manca il secret BUFFER_API_KEY.")
         return
     tags = [t.strip() for t in tag.split(",") if t.strip()]
+    offset = 1500
+    if copertina and copertina.is_file():
+        video, offset = con_copertina(video, copertina)
     org = organizzazione()
     post = pubblica(trova_canale(org, voluto), carica_video(org, video), didascalia(titolo.strip(), tags),
-                    when.isoformat() if when else None)
+                    when.isoformat() if when else None, offset)
     print(f"TikTok: '{titolo}' mandato a Buffer (post {post}), " + (f"esce {when.isoformat()}" if when else "esce subito"))
 
 if __name__ == "__main__":
