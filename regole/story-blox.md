@@ -10,6 +10,7 @@ Come si fa (attrezzi, codice, procedura): skill `personaggi-toon` del motore 3D 
 
 ## Racconto
 - Frase d'apertura SEMPRE DIVERSA: non ripetere "Perché è orribile essere X"; sinonimi o frasi nuove (vedi `registro.md`).
+- Apertura d'azione: il primo stacco anticipa la scena più forte (al ralenti), o ripete una scena, o un flashback.
 - Ogni frase si VEDE con un'azione (pose, oggetti, scritte, inserti). Chiusura: "Che personaggio vuoi dopo? Scrivilo nei commenti."
 - Un solo mondo per video, quello del personaggio. Niente personaggi o oggetti di altri mondi.
 
