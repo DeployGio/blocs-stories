@@ -1,6 +1,7 @@
 name: TikTok adesso
 
 # Manda a TikTok (Buffer) solo il video indicato in da-caricare/tiktok.json, senza ricaricarlo su YouTube.
+# Campi: file, titolo, tag, ora (vuoto = subito, "AAAA-MM-GG HH:MM" Zurigo), copertina (facoltativa).
 on:
   push:
     paths: ["da-caricare/tiktok.json"]
@@ -16,9 +17,11 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt
+      - run: sudo apt-get install -y -qq ffmpeg  # serve per mettere la copertina in fondo al video di TikTok
       - name: Manda a TikTok
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: |
           j=da-caricare/tiktok.json
-          python -m clipping.tiktok --file "$(jq -r '.file' $j)" --titolo "$(jq -r '.titolo' $j)" --tag "$(jq -r '.tag // ""' $j)" --ora ""
+          python -m clipping.tiktok --file "$(jq -r '.file' $j)" --titolo "$(jq -r '.titolo' $j)" --tag "$(jq -r '.tag // ""' $j)" \
+            --ora "$(jq -r '.ora // ""' $j)" --copertina "$(jq -r '.copertina // ""' $j)"

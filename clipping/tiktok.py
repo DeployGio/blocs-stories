@@ -154,7 +154,10 @@ def manda(video: Path, titolo: str, tag: str = "", when=None, copertina: Path | 
     tags = [t.strip() for t in tag.split(",") if t.strip()]
     offset = 1500
     if copertina and copertina.is_file():
-        video, offset = con_copertina(video, copertina)
+        try:
+            video, offset = con_copertina(video, copertina)
+        except (OSError, subprocess.CalledProcessError) as e:  # senza ffmpeg si manda il video com'è
+            print(f"Copertina TikTok non aggiunta ({e}): uso il fotogramma a 1,5 s")
     org = organizzazione()
     post = pubblica(trova_canale(org, voluto), carica_video(org, video), didascalia(titolo.strip(), tags),
                     when.isoformat() if when else None, offset)
