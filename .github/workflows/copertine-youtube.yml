@@ -1,0 +1,36 @@
+name: Cambia copertine YouTube
+
+# Mette una copertina nuova su video YouTube già caricati (anche programmati).
+# da-caricare/copertine.json: {"video": [{"id": "<id YouTube>", "copertina": "da-caricare/x.jpg"}, ...]}
+on:
+  push:
+    paths: ["da-caricare/copertine.json"]
+
+jobs:
+  copertine:
+    if: github.event.created == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Metti le copertine
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from clipping.youtube import set_cover
+          bad = []
+          for v in json.load(open("da-caricare/copertine.json"))["video"]:
+              ok = set_cover(v["id"], Path(v["copertina"]), wait_s=30)
+              print(v["id"], "OK" if ok else "NON MESSA")
+              if not ok: bad.append(v["id"])
+          if bad: raise SystemExit("copertine non messe: " + ", ".join(bad))
+          PY
