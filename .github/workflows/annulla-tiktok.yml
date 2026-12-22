@@ -1,0 +1,31 @@
+name: Annulla TikTok programmato
+
+# Toglie da Buffer i post TikTok programmati indicati in da-caricare/annulla.json ({"post": ["id1", ...]}),
+# così un video riprogrammato non esce due volte.
+on:
+  push:
+    paths: ["da-caricare/annulla.json"]
+
+jobs:
+  annulla:
+    if: github.event.created == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Togli i post da Buffer
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          python - <<'PY'
+          import json
+          from clipping.tiktok import _gql
+          for pid in json.load(open("da-caricare/annulla.json"))["post"]:
+              r = _gql('mutation { deletePost(input: {id: %s}) { __typename ... on DeletePostSuccess { id } ... on MutationError { message } } }' % json.dumps(pid))
+              print(pid, r)
+              if "MutationError" in json.dumps(r): raise SystemExit("non tolto: " + pid)
+          PY
