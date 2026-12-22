@@ -1,0 +1,24 @@
+name: TikTok adesso
+
+# Manda a TikTok (Buffer) solo il video indicato in da-caricare/tiktok.json, senza ricaricarlo su YouTube.
+on:
+  push:
+    paths: ["da-caricare/tiktok.json"]
+
+jobs:
+  tiktok:
+    if: github.event.created == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Manda a TikTok
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          j=da-caricare/tiktok.json
+          python -m clipping.tiktok --file "$(jq -r '.file' $j)" --titolo "$(jq -r '.titolo' $j)" --tag "$(jq -r '.tag // ""' $j)" --ora ""
