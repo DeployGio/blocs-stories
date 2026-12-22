@@ -37,3 +37,5 @@ Come si fa (attrezzi, codice, procedura): skill `personaggi-toon` del motore 3D 
 ## Pubblicazione
 - Niente automatico: si fa un video solo quando Gio lo chiede, prima come PROVA, e si pubblica solo col suo sì.
 - Copertina: la manda Gio. YouTube + TikTok via `da-caricare/carica.json` (solo TikTok: `da-caricare/tiktok.json`).
+
+- **Copertina SEMPRE** (Gio 22/12): ogni video pubblicato, su YouTube e su TikTok, esce con la sua copertina (fotogramma forte + titolo). In carica.json/tiktok.json il campo "copertina" è obbligatorio.
