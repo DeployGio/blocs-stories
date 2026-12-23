@@ -32,9 +32,24 @@ def canale_scelto(cfg: dict) -> str:
     return str(cfg.get("tiktok_buffer_canale") or "").strip()
 
 
+MAX_HASHTAG = 5  # regola di Gio 23/12: su TikTok al massimo 5 hashtag per video (contando anche quelli nel titolo)
+
+
 def didascalia(titolo: str, tag: list[str]) -> str:
-    hashtag = " ".join("#" + t.replace(" ", "").replace("#", "") for t in tag[:5] if t.lower() != "shorts")
-    return f"{titolo} {hashtag}".strip()[:2200]
+    # #shorts serve solo a YouTube: su TikTok si toglie dal titolo
+    titolo = re.sub(r"\s*#shorts\b", "", titolo, flags=re.I).strip()
+    nel_titolo = re.findall(r"#\w+", titolo)
+    if len(nel_titolo) > MAX_HASHTAG:  # troppi già nel titolo: si tengono i primi 5
+        for h in nel_titolo[MAX_HASHTAG:]:
+            titolo = titolo.replace(h, "", 1)
+        titolo = re.sub(r"\s{2,}", " ", titolo).strip(); nel_titolo = nel_titolo[:MAX_HASHTAG]
+    visti = {h.lower() for h in nel_titolo}; extra = []
+    for t in tag:
+        h = "#" + t.replace(" ", "").replace("#", "")
+        if t.strip().lower() == "shorts" or h.lower() in visti or len(h) < 2: continue
+        if len(nel_titolo) + len(extra) >= MAX_HASHTAG: break
+        visti.add(h.lower()); extra.append(h)
+    return f"{titolo} {' '.join(extra)}".strip()[:2200]
 
 
 def _key() -> str:
