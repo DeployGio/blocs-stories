@@ -19,8 +19,9 @@ def selezione(tipo: str, prof: int = 0) -> str:
     out = []
     for f in campi(tipo):
         k, n = base(f["type"])
+        if f["name"].startswith("metrics"): continue  # serve un permesso (insights) che la chiave non ha
         if k in ("SCALAR", "ENUM"): out.append(f["name"])
-        elif k == "OBJECT" and prof == 0 and f["name"] in ("error", "errors", "metadata", "channel"):
+        elif k == "OBJECT" and prof == 0 and f["name"] in ("error", "errors"):
             s = selezione(n, 1)
             if s: out.append(f"{f['name']} {{ {s} }}")
     return " ".join(out)
