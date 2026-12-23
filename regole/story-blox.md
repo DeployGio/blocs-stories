@@ -40,3 +40,5 @@ Come si fa (attrezzi, codice, procedura): skill `personaggi-toon` del motore 3D 
 
 - **Copertina SEMPRE** (Gio 22/12): ogni video pubblicato, su YouTube e su TikTok, esce con la sua copertina (fotogramma forte + titolo). In carica.json/tiktok.json il campo "copertina" è obbligatorio.
 - **TikTok: massimo 5 hashtag** (Gio 23/12): contando anche quelli nel titolo. `clipping/tiktok.py` toglie #shorts (serve solo a YouTube) e taglia da solo a 5.
+- **Scena del nome del protagonista** (Gio 23/12): grafica iconica del suo anime (One Piece = manifesto WANTED, Jujutsu = talismani), con ombre attorno e nome curato. Catalogo nel motore: `src/personaggi/presenta.tsx`.
+- **Animali veri** (Gio 23/12): un personaggio animale deve sembrare l'animale (muso, zoccoli, pelo, quattro zampe quando serve), non una persona travestita. Libreria `src/personaggi/animali.ts` + `animale` in carta.ts; i personaggi si riusano e quelli che mancano si creano.
