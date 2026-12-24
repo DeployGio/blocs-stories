@@ -1,7 +1,8 @@
 # Prompt: come si fa un video Story blox (qualità minima)
 
 Gio 24/12/2026. Questo testo si legge PRIMA di ogni video. Riunisce tutte le regole scelte con Gio dal 21/12 in poi.
-Il livello minimo è: Gojo prova 4, Chopper prova 4 con la voce nuova, Naruto prova 2 e Robin prova 2.
+Il livello minimo è: Gojo prova 4, Chopper prova 4 con la voce nuova, Naruto prova 2, Robin prova 2 e Kurapika prova 2.
+**REGOLA Gio 24/12 17:29: ogni volta che un video migliora, questo prompt si AGGIORNA subito (la base + le cose nuove), così il video dopo parte da lì.**
 Ogni video nuovo deve essere almeno così, con ZERO errori, e aggiungere qualcosa di nuovo.
 
 ---
@@ -25,7 +26,7 @@ Ogni video nuovo deve essere almeno così, con ZERO errori, e aggiungere qualcos
 - **Frase d'apertura diversa ogni volta**: mai "Perché è orribile essere X" ripetuta. Controllare `registro.md`.
 - La storia vera del personaggio, in ordine, con i momenti famosi che i fan riconoscono (la frase tipica, la mossa, il trauma, l'amico, la vittoria).
 - Frasi corte e chiare, una cosa per frase: così ogni frase diventa una scena.
-- Ultima frase SEMPRE: "Che personaggio vuoi dopo? Scrivilo nei commenti."
+- Ultima frase di solito: "Che personaggio vuoi dopo? Scrivilo nei commenti." Quando Gio lo chiede (prima volta: Eren, 24/12) il finale speciale: "Se ti piacciono queste storie, iscriviti per non perderti le prossime, metti un like, e scrivi nei commenti il tuo personaggio preferito!" con il tasto ISCRIVITI, il like e la casella dei commenti animati a schermo.
 - Se il personaggio ha una frase famosa, va detta e scritta grande a schermo (es. Asta "la mia magia è non arrendermi mai!").
 
 ## 3. Voce
@@ -53,8 +54,9 @@ Ogni video nuovo deve essere almeno così, con ZERO errori, e aggiungere qualcos
 - **Poteri disegnati bene**: se un potere fa spuntare qualcosa, si vede da dove spunta (mani di Robin = anche le braccia che escono dalla superficie).
 - Stacco ogni 1,2-1,5 s sulle parole; ogni stacco parte più largo o più stretto e scivola al piano finale.
 - Entrata in diagonale LEGGERA a ogni stacco. Camera che gira attorno in circa 4 scene su 10. Ralenti e vertigo nei momenti forti.
-- **Presentazioni**: il protagonista con la grafica del suo anime (One Piece = WANTED, Jujutsu = talismani, Naruto = coprifronte). I personaggi secondari con la presentazione "generico" (bande nere, riflesso, nome grande + ruolo) nel LORO colore.
+- **Presentazioni**: il protagonista con la grafica del suo anime (One Piece = WANTED, Jujutsu = talismani, Naruto = coprifronte, Hunter x Hunter = licenza). La grafica è RICCA come un oggetto vero (Gio 24/12 sulla licenza di Kurapika): disegni sottili d'oro tipo banconota, doppia cornice con angoli decorati, foto incorniciata, riflesso che passa, scintille quando si ferma, scritte e numeri ben leggibili. La foto dentro NON troppo zoomata: mezzo busto con un po' di sfondo dietro, mai solo la faccia tagliata. I personaggi secondari con la presentazione "generico" (bande nere, riflesso, nome grande + ruolo) nel LORO colore.
 - Effetti 2D anime dove servono (aure dietro il personaggio, sfere, colpo da anime in bianco e nero, petali, scintille).
+- Aure LEGGERE (forza ~0,2) + luce colorata: un'aura forte su un personaggio in piedi sembra un mantello o una gonna. Luce rossa sugli occhi debole (sennò brucia tutta la faccia).
 
 ## 7. Inquadrature (zero errori)
 - Personaggi SEMPRE interi dalla testa ai piedi. Primi piani solo VOLUTI (faccia, occhi, oggetto importante).
@@ -72,7 +74,7 @@ Ogni video nuovo deve essere almeno così, con ZERO errori, e aggiungere qualcos
 ## 9. Controlli obbligatori
 1. Typecheck senza errori.
 2. **Foto di OGNI scena in 3 momenti** (8%, 50%, 92%) con i log CONTROLLO (teste tagliate, piedi fuori o sotto terra, coperti). Guardare tutti i fogli e correggere, poi rifare le foto delle scene corrette.
-3. Render, poi `ripara_fotogrammi.py` e i due rilevatori di fotogrammi rotti. Guardare ogni fotogramma segnalato.
+3. Render (sul PC di Gio o, se è spento, nel cloud con `render_locale.mjs`: pezzi da 150 fotogrammi, si può rifare un solo pezzo per cambiare una scena), poi `ripara_fotogrammi.py` e i due rilevatori di fotogrammi rotti. Guardare ogni fotogramma segnalato.
 4. Ascoltare/misurare il mix (voce chiara, musica udibile, niente buchi).
 
 ## 10. Consegna e pubblicazione
