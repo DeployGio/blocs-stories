@@ -26,7 +26,7 @@ Ogni video nuovo deve essere almeno così, con ZERO errori, e aggiungere qualcos
 - **Frase d'apertura diversa ogni volta**: mai "Perché è orribile essere X" ripetuta. Controllare `registro.md`.
 - La storia vera del personaggio, in ordine, con i momenti famosi che i fan riconoscono (la frase tipica, la mossa, il trauma, l'amico, la vittoria).
 - Frasi corte e chiare, una cosa per frase: così ogni frase diventa una scena.
-- Ultima frase di solito: "Che personaggio vuoi dopo? Scrivilo nei commenti." Quando Gio lo chiede (prima volta: Eren, 24/12) il finale speciale: "Se ti piacciono queste storie, iscriviti per non perderti le prossime, metti un like, e scrivi nei commenti il tuo personaggio preferito!" con il tasto ISCRIVITI, il like e la casella dei commenti animati a schermo.
+- Ultima frase di solito: "Che personaggio vuoi dopo? Scrivilo nei commenti." Eccezione SOLO per il video di Eren (Gio 24/12: "solo per questo video"), da NON ripetere nei prossimi salvo che Gio lo richieda: il finale speciale "Se ti piacciono queste storie, iscriviti per non perderti le prossime, metti un like, e scrivi nei commenti il tuo personaggio preferito!" con il tasto ISCRIVITI, il like e la casella dei commenti animati a schermo.
 - Se il personaggio ha una frase famosa, va detta e scritta grande a schermo (es. Asta "la mia magia è non arrendermi mai!").
 
 ## 3. Voce
