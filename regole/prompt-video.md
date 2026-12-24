@@ -1,6 +1,6 @@
-# Prompt: come si fa un video Story blox (qualità minima)
+# Prompt: come si fa un video Story Channel (ex Story blox, qualità minima)
 
-Gio 24/12/2026. Questo testo si legge PRIMA di ogni video. Riunisce tutte le regole scelte con Gio dal 21/12 in poi.
+Gio 24/12/2026. Il canale ora si chiama "Story Channel" (Gio 24/12 17:31). Questo testo si legge PRIMA di ogni video. Riunisce tutte le regole scelte con Gio dal 21/12 in poi.
 Il livello minimo è: Gojo prova 4, Chopper prova 4 con la voce nuova, Naruto prova 2, Robin prova 2 e Kurapika prova 2.
 **REGOLA Gio 24/12 17:29: ogni volta che un video migliora, questo prompt si AGGIORNA subito (la base + le cose nuove), così il video dopo parte da lì.**
 Ogni video nuovo deve essere almeno così, con ZERO errori, e aggiungere qualcosa di nuovo.
