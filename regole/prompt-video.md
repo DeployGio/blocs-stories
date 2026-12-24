@@ -1,0 +1,81 @@
+# Prompt: come si fa un video Story blox (qualità minima)
+
+Gio 24/12/2026. Questo testo si legge PRIMA di ogni video. Riunisce tutte le regole scelte con Gio dal 21/12 in poi.
+Il livello minimo è: Gojo prova 4, Chopper prova 4 con la voce nuova, Naruto prova 2 e Robin prova 2.
+Ogni video nuovo deve essere almeno così, con ZERO errori, e aggiungere qualcosa di nuovo.
+
+---
+
+## 0. Il compito, detto come un prompt
+
+> Fai un video verticale 9:16 di 1:00-1:10 che racconta la storia di UN personaggio (anime, film o Marvel) nel SUO mondo.
+> Personaggi 2D disegnati a pezzi dentro un mondo 3D dettagliato, stile "sembra 2D ma è 3D", lucido e colorato.
+> Ogni frase della voce si VEDE: il personaggio fa l'azione che la voce dice.
+> Si apre con la sua MOSSA SPECIALE fatta al massimo, si chiude con "Che personaggio vuoi dopo? Scrivilo nei commenti."
+> Si controlla ogni scena in foto prima del render e si manda a Gio come PROVA. Si pubblica solo col suo sì.
+
+---
+
+## 1. Prima di iniziare
+1. Leggere: questo file, `regole/story-blox.md`, `regole/registro.md` (frasi d'apertura e personaggi già usati), la memoria del progetto.
+2. Codice nel motore 3D (`DeployGio/Motore-3D`, ramo della PR 5): partire dal video migliore più vicino (One Piece = Robin01, Naruto = Naruto02, poteri = Gojo01).
+3. Ogni video ha la sua cartella `src/personaggi/<nome>/` con `cast.ts` (personaggi), `luoghi.ts` (mondo), `<Nome>01.tsx` (scene) e `scripts/sfx_<nome>01.py` (effetti e mix).
+
+## 2. Copione (60-70 s di voce)
+- **Frase d'apertura diversa ogni volta**: mai "Perché è orribile essere X" ripetuta. Controllare `registro.md`.
+- La storia vera del personaggio, in ordine, con i momenti famosi che i fan riconoscono (la frase tipica, la mossa, il trauma, l'amico, la vittoria).
+- Frasi corte e chiare, una cosa per frase: così ogni frase diventa una scena.
+- Ultima frase SEMPRE: "Che personaggio vuoi dopo? Scrivilo nei commenti."
+- Se il personaggio ha una frase famosa, va detta e scritta grande a schermo (es. Asta "la mia magia è non arrendermi mai!").
+
+## 3. Voce
+- Narratore R (Diego) con vibrato leggero e tono un po' preoccupato. Voce più lenta (RL) quando Gio la chiede.
+- **Pronuncia**: ogni nome straniero e ogni parola sdrucciola va in `scripts/pronuncia.json` (spàrano, crédono, chiamàvano, Ucìha...). edge-tts sbaglia gli accenti delle sdrucciole: controllarle SEMPRE.
+- Sottotitoli: una parola alla volta, scritti giusti (maiuscole dopo il punto, ! e ? tenuti).
+
+## 4. Personaggi (fatti APPOSTA)
+- Ogni personaggio fatto apposta per il video, con le SUE caratteristiche: capelli, colori, vestiti, oggetti, segni sul viso. Niente capelli o pezzi riusati da altri personaggi.
+- Slanciati, senza collo, facce disegnate espressive, contorno nero, ombre a due toni (cel) e bordo di luce.
+- Colori GIUSTI come nell'anime (Saul ha barba e capelli ARANCIONI). Se Gio manda una foto, si copiano i dettagli.
+- Animali che sembrano animali (muso, zampe, pelo), mai persone travestite.
+- Movimenti propri per ognuno (Robin incrocia le braccia, Saul ride sobbalzando, Aokiji mani in tasca).
+- Vesti lunghe sempre con le scarpe che si vedono.
+
+## 5. Mondo (dettagliato)
+- Il luogo deve SEMBRARE il mondo del personaggio, con le cose tipiche che si riconoscono subito. Mai lampioni o strade di un altro mondo.
+- Cielo, montagne lontane, file di case, alberi, pavimenti con texture, oggetti tipici, luci. Mai sfondi vuoti.
+- Navi e edifici famosi fatti BENE e dettagliati, che sembrino 3D (es. la Going Merry nuova: parapetto a colonnine, sartie, vela gonfia col Jolly Roger, cannoni, botti, corde).
+- Un colore per scena (tono), luce da cinema adatta: raggi, braci, lampi, seppia per i ricordi.
+
+## 6. Scene e regia
+- **Apertura d'azione** = la MOSSA SPECIALE del protagonista fatta il meglio possibile (regola Gio 24/12): tanti dettagli, ralenti, impatto, scritta col nome della mossa (es. Robin: braccia che spuntano dai corpi e dal pavimento, poi "CLUTCH!").
+- **Ogni frase si vede**: quando la voce dice cosa fa un personaggio, si vede IL PERSONAGGIO che lo fa (non un oggetto simbolico).
+- **Poteri disegnati bene**: se un potere fa spuntare qualcosa, si vede da dove spunta (mani di Robin = anche le braccia che escono dalla superficie).
+- Stacco ogni 1,2-1,5 s sulle parole; ogni stacco parte più largo o più stretto e scivola al piano finale.
+- Entrata in diagonale LEGGERA a ogni stacco. Camera che gira attorno in circa 4 scene su 10. Ralenti e vertigo nei momenti forti.
+- **Presentazioni**: il protagonista con la grafica del suo anime (One Piece = WANTED, Jujutsu = talismani, Naruto = coprifronte). I personaggi secondari con la presentazione "generico" (bande nere, riflesso, nome grande + ruolo) nel LORO colore.
+- Effetti 2D anime dove servono (aure dietro il personaggio, sfere, colpo da anime in bianco e nero, petali, scintille).
+
+## 7. Inquadrature (zero errori)
+- Personaggi SEMPRE interi dalla testa ai piedi. Primi piani solo VOLUTI (faccia, occhi, oggetto importante).
+- Piedi mai dentro il pavimento (personaggi alzati di 0,06; i giganti un po' di più).
+- Nessuno coperto da un altro personaggio o da un oggetto. Niente personaggi accavallati.
+- Oggetti in mano nei primi piani: vicino alla faccia.
+- Scritte e presentazioni mai sopra le facce.
+
+## 8. Audio
+- Musica: "In this town" circa -8 dB sotto la voce (o la canzone che manda Gio). Voce sempre sopra.
+- Effetti a tema per ogni azione (libreria `suoni/` + suoni sintetici), silenzio prima dei colpi forti.
+- Suoni veri dei personaggi quando Gio li manda (es. la risata di Saul, 2-3 s quando lo si vede ridere).
+- Mix finale a -14 LUFS. Si possono fare più versioni audio senza rifare il render.
+
+## 9. Controlli obbligatori
+1. Typecheck senza errori.
+2. **Foto di OGNI scena in 3 momenti** (8%, 50%, 92%) con i log CONTROLLO (teste tagliate, piedi fuori o sotto terra, coperti). Guardare tutti i fogli e correggere, poi rifare le foto delle scene corrette.
+3. Render, poi `ripara_fotogrammi.py` e i due rilevatori di fotogrammi rotti. Guardare ogni fotogramma segnalato.
+4. Ascoltare/misurare il mix (voce chiara, musica udibile, niente buchi).
+
+## 10. Consegna e pubblicazione
+- Mandare a Gio come PROVA (anche versione senza musica se serve), aggiornare `registro.md` e la memoria.
+- Pubblicare SOLO col sì di Gio, SEMPRE con copertina (quella di Gio), su YouTube e TikTok.
+- TikTok massimo 5 hashtag. Se si ripubblica, togliere il vecchio TikTok con `annulla.json` così non esce due volte.
