@@ -51,6 +51,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BLOX_TOKEN: ${{ secrets.BLOX_TOKEN }}
           FILE: ${{ inputs.file }}
           COPERTINA: ${{ inputs.copertina }}
           TITOLO: ${{ inputs.titolo }}
@@ -65,6 +66,8 @@ jobs:
             SOLO_YT=$(jq -r '.solo_youtube // false' $j)
             TT_NOCOP=$(jq -r '.tiktok_senza_copertina // false' $j)
           fi
+          # "3d:<ramo>:<percorso>" = file preso dal repo privato Motore-3D, così nessuno lo vede prima (clipping/prendi.py)
+          FILE=$(python -m clipping.prendi "$FILE"); COPERTINA=$(python -m clipping.prendi "$COPERTINA")
           python -m clipping.carica --file "$FILE" --titolo "$TITOLO" --descrizione "$DESCRIZIONE" \
             --tag "$TAG" --ora "$ORA" --copertina "$COPERTINA"
           # stesso video anche su TikTok (Buffer); se non va, YouTube resta com'è
