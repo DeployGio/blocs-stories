@@ -29,6 +29,8 @@ Ogni video nuovo deve essere almeno così, con ZERO errori, e aggiungere qualcos
 - Ultima frase di solito: "Che personaggio vuoi dopo? Scrivilo nei commenti." Eccezione SOLO per il video di Eren (Gio 24/12: "solo per questo video"), da NON ripetere nei prossimi salvo che Gio lo richieda: il finale speciale "Se ti piacciono queste storie, iscriviti per non perderti le prossime, metti un like, e scrivi nei commenti il tuo personaggio preferito!" con il tasto ISCRIVITI, il like e la casella dei commenti animati a schermo.
 - Se il personaggio ha una frase famosa, va detta e scritta grande a schermo (es. Asta "la mia magia è non arrendermi mai!").
 
+- **Le parti più importanti della storia** (REGOLA Gio 24/12 21:07, per tutti i video): nel copione ci vanno SEMPRE i momenti chiave e i colpi di scena veri del personaggio, nessuno saltato. Il finale lungo e dettagliato col plot twist vale invece solo per Eren.
+
 ## 3. Voce
 - Narratore R (Diego) con vibrato leggero e tono un po' preoccupato. Voce più lenta (RL) quando Gio la chiede.
 - **Pronuncia**: ogni nome straniero e ogni parola sdrucciola va in `scripts/pronuncia.json` (spàrano, crédono, chiamàvano, Ucìha...). edge-tts sbaglia gli accenti delle sdrucciole: controllarle SEMPRE.
