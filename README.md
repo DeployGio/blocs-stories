@@ -7,8 +7,9 @@ I video 3D li fa il motore 3D (`DeployGio/Motore-3D`, render sul PC di Gio). Per
 - Actions > **Chiedi un video a blox** > Run workflow: composizione, titolo, descrizione, tag, ora, copertina.
   Lancia il render sul PC, aspetta, scarica il video e lo carica su YouTube (e TikTok se collegato).
   Con `run` = ID di un render già fatto salta il render.
-- Video mp4 già pronto in un ramo: **Carica un file dal ramo** (`carica-file.yml`).
-- **Anteprima**: scarica un render del motore e lo mette nella release "anteprime" per guardarlo.
+- Video mp4 già pronto: **Carica un file dal ramo** (`carica-file.yml`). Il video NON si mette in questo repo, che è pubblico: va in un ramo di
+  `DeployGio/Motore-3D` (privato), cartella `da-pubblicare/`, e il file si indica con `3d:<ramo>:da-pubblicare/<nome>.mp4` (uguale la copertina).
+- **Anteprima**: scarica un render del motore e lo mette nella release in bozza "anteprime-nascoste" per guardarlo.
 
 ## Secrets
 - `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`: le stesse chiavi del canale già usate in blox-serie
