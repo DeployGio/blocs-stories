@@ -1,0 +1,30 @@
+name: Disegna personaggi (Gemini)
+
+# Gio 25/12: disegni dei personaggi con l'IA di immagini di Google. Parte quando cambia disegni/richiesta.json sul ramo.
+# Serve il secret GEMINI_API_KEY. "max" nel JSON (default 12) = limite di immagini per esecuzione, così la spesa resta sotto controllo.
+on:
+  push:
+    paths: ["disegni/richiesta.json"]
+
+permissions:
+  contents: write
+
+jobs:
+  disegna:
+    if: github.event.created == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install pillow
+      - name: Disegna
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: MAX=$(jq -r '.max // 12' disegni/richiesta.json) python scripts/disegna_gemini.py disegni/richiesta.json disegni/png
+      - name: Salva nel ramo
+        run: |
+          git config user.name "disegna-bot"; git config user.email "disegna-bot@users.noreply.github.com"
+          git add disegni/png
+          git diff --cached --quiet || { git commit -m "Disegni Gemini"; git push origin HEAD:${{ github.ref_name }}; }

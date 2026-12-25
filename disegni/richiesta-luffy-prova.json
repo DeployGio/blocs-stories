@@ -1,0 +1,15 @@
+{
+ "modello": "gemini-3.1-flash-image",
+ "max": 10,
+ "stile": "Illustrazione 2D in stile chibi anime per uno Short verticale: testa grande (circa un terzo dell'altezza), corpo snello, braccia e gambe sottili e arrotondate, linee di contorno nere sottili e pulite, colori piatti con ombra cel a due toni e piccoli riflessi, occhi grandi espressivi con riflessi bianchi, capelli a ciocche con riflessi. Personaggio intero dalla testa ai piedi, centrato, in piedi, visto di fronte, nessun testo, nessuna cornice.",
+ "immagini": [
+  {"nome": "luffy_fermo", "testo": "Ragazzo pirata di 17 anni: capelli neri spettinati corti, cicatrice cucita sotto l'occhio sinistro, cappello di paglia con fascia rossa, gilet rosso aperto senza maniche, cintura gialla, pantaloncini blu jeans arrotolati sotto il ginocchio, sandali. Sorriso enorme a bocca aperta, braccia lungo i fianchi."},
+  {"nome": "luffy_pugno", "testo": "Lo stesso identico ragazzo dell'immagine di riferimento, stesso disegno e colori, mentre tira un pugno in avanti con il braccio destro allungato, faccia decisa.", "rif": ["luffy_fermo.png"]},
+  {"nome": "luffy_piange", "testo": "Lo stesso identico ragazzo dell'immagine di riferimento, stesso disegno e colori, in piedi che piange a dirotto con lacrime grandi, pugni stretti.", "rif": ["luffy_fermo.png"]},
+  {"nome": "luffy_bambino", "testo": "Lo stesso personaggio dell'immagine di riferimento ma bambino di 7 anni, senza cappello, maglietta rossa a maniche corte, pantaloncini blu, cerotto sotto l'occhio, faccia ammirata.", "rif": ["luffy_fermo.png"]},
+  {"nome": "shanks_fermo", "testo": "Pirata adulto alto e calmo: capelli rossi corti spettinati, tre cicatrici sull'occhio sinistro, barbetta leggera, camicia bianca aperta sul petto, lungo mantello nero sulle spalle, pantaloni marroni, sandali, spada al fianco. Sorriso gentile. Stesso stile dell'immagine di riferimento.", "rif": ["luffy_fermo.png"]},
+  {"nome": "shanks_cappello", "testo": "Lo stesso identico pirata dai capelli rossi dell'immagine di riferimento, ma con un cappello di paglia con fascia rossa in testa, sorriso.", "rif": ["shanks_fermo.png"]},
+  {"nome": "luffy_testa_felice", "testo": "Primo piano della testa e spalle dello stesso identico ragazzo dell'immagine di riferimento, sorriso enorme felice.", "rif": ["luffy_fermo.png"]},
+  {"nome": "luffy_testa_piange", "testo": "Primo piano della testa e spalle dello stesso identico ragazzo dell'immagine di riferimento, occhi pieni di lacrime che scendono, bocca tremante.", "rif": ["luffy_fermo.png"]}
+ ]
+}
