@@ -124,3 +124,14 @@ Ogni video nuovo deve essere almeno così, con ZERO errori, e aggiungere qualcos
 - Disegni: STESSE proporzioni dei nostri personaggi, ma `setVett(true)` in carta.ts: ombre nette da anime con bordo a curva, luce sul bordo, linee sottili calde, occhi lucidi (iride sfumata, pupilla, due riflessi), nero dei capelli bluastro con riflessi.
 - Copione: stesso format e stessa intro, frasi più attiranti che seguono la scena (dettagli concreti, piccoli colpi di scena: "una sorpresa: Sabo è vivo"). Scriverlo MARCATO (`{stacco}parola`, `{@tempo}parola`) e usare scripts/segni_copione.py: i tagli seguono le parole anche se le frasi cambiano.
 - Regia "drone": ogni scena ha il suo movimento morbido scelto per la storia (sale, scende, gira attorno, sorvola, rivela, spinta) in DRONE di Luffy04.tsx. Niente drone dove ci sono muri davanti o guerra con pavimento basso (si allontana troppo). Bagliore "fine" spento nelle scene bianche (Enies Lobby, Marineford, Nika), se no si brucia.
+
+## 14. Grafica nuova "vettoriale + 3D" (Gio 25/12 20:01-20:04, primo video intero: Luffy)
+Gio ha scelto questa grafica (prova Chopper fatta con Fable: "ci siamo quasi") e la vuole nei suoi video. Si fa con la skill `storia-vettoriale` del motore (`.claude/skills/storia-vettoriale`, codice in `progetti/vettoriale/`).
+- Durata massima 1:20-1:30, con TANTE scene (una ogni 1-2 secondi, legata alle parole).
+- Format e presentazione del solo protagonista restano. Proporzioni chibi vanno bene.
+- Mondo a 360 gradi: camera che gira e vola come un drone e vede sempre qualcosa.
+- Tutto animato nei minimi dettagli, fluido; effetti visivi e sonori su ogni azione.
+- Copione a frasi corte e accattivanti. Atmosfera: ombre, sfumature, pioggia, braci, raggi di luce.
+- Disegni: contorno spesso caldo, ombra netta, riflessi lucidi; mondo sfocato dietro e personaggi nitidi; bagliore leggero.
+- Prove senza musica di sottofondo, salvo che Gio la chieda.
+- Controllo obbligatorio: 3 foto per scena prima del render (personaggi interi nello schermo, scritte non tagliate, niente sopra la faccia).
