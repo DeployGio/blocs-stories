@@ -102,3 +102,7 @@ Ogni video nuovo deve essere almeno così, con ZERO errori, e aggiungere qualcos
   (gambe larghe, peso che si sposta, busto e testa inclinati).
 - Popup e scritte in alto o piccoli in basso (nomi della ciurma piccoli sotto i sottotitoli), mai sopra le facce.
 - Luce delle scene: tinte forti solo dove servono (guerra, notte); nelle scene chiare tinta bassa, sennò tutto bianco.
+- (Gio 25/12, Luffy) Nel copione mai "cartone animato": si dice "anime" (alla gente non piace "cartone").
+- Cronologia COMPLETA e in ordine: tutte le tappe più importanti della storia del personaggio (anche se il video si allunga un po'),
+  con le scene famose rifatte come nell'anime (inquadratura e posa riconoscibili: es. il cappello in testa a Nami, la Merry che brucia).
+- Inquadrature: con tanti personaggi l'auto-allargamento li rimpicciolisce: meno comparse in scena (o escluse dal controllo), camere vicine.
