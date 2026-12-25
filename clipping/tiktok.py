@@ -129,9 +129,11 @@ def con_copertina(video: Path, copertina: Path) -> tuple[Path, int]:
     return out, int((dur + 0.3) * 1000)
 
 
-def pubblica(canale: str, asset: str, testo: str, quando: str | None = None, offset: int = 1500) -> str:
+def pubblica(canale: str, asset: str, testo: str, quando: str | None = None, offset: int = 1500, notifica: bool = False) -> str:
     modo = f"mode: customScheduled, dueAt: {json.dumps(quando)}" if quando else "mode: shareNow"
-    m = ("mutation { createPost(input: {text: %s, channelId: %s, schedulingType: automatic, %s, "
+    # notifica = Buffer NON pubblica: manda una notifica sul telefono e Gio finisce il post nell'app TikTok (es. per aggiungere la canzone)
+    tipo = "notification" if notifica else "automatic"
+    m = ("mutation { createPost(input: {text: %s, channelId: %s, schedulingType: " + tipo + ", %s, "
          "assets: [{video: {id: %s, metadata: {thumbnailOffset: %d}}}]}) { ... on PostActionSuccess { post { id } } "
          "... on MutationError { message } } }") % (json.dumps(testo), json.dumps(canale), modo, json.dumps(asset), offset)
     d = _gql(m)["createPost"]
@@ -147,6 +149,7 @@ def main() -> None:
     ap.add_argument("--tag", default="")
     ap.add_argument("--ora", default="")
     ap.add_argument("--copertina", default="", help="immagine di copertina (facoltativa)")
+    ap.add_argument("--notifica", action="store_true", help="niente pubblicazione automatica: notifica Buffer e post finito a mano nell'app")
     a = ap.parse_args()
     video = Path(a.file)
     if not video.is_file():
@@ -154,10 +157,10 @@ def main() -> None:
     cfg = load_config()
     from .carica import _quando
     when = _quando(a.ora, ZoneInfo(cfg["video"].get("fuso_orario", "Europe/Zurich"))) if a.ora.strip() else None
-    manda(video, a.titolo, a.tag, when, Path(a.copertina) if a.copertina.strip() else None)
+    manda(video, a.titolo, a.tag, when, Path(a.copertina) if a.copertina.strip() else None, a.notifica)
 
 
-def manda(video: Path, titolo: str, tag: str = "", when=None, copertina: Path | None = None) -> None:
+def manda(video: Path, titolo: str, tag: str = "", when=None, copertina: Path | None = None, notifica: bool = False) -> None:
     """Manda il video al canale TikTok su Buffer, subito o all'ora `when` (stessa di YouTube)."""
     voluto = canale_scelto(load_config())
     if not voluto:
@@ -175,8 +178,8 @@ def manda(video: Path, titolo: str, tag: str = "", when=None, copertina: Path | 
             print(f"Copertina TikTok non aggiunta ({e}): uso il fotogramma a 1,5 s")
     org = organizzazione()
     post = pubblica(trova_canale(org, voluto), carica_video(org, video), didascalia(titolo.strip(), tags),
-                    when.isoformat() if when else None, offset)
-    print(f"TikTok: '{titolo}' mandato a Buffer (post {post}), " + (f"esce {when.isoformat()}" if when else "esce subito"))
+                    when.isoformat() if when else None, offset, notifica)
+    print(f"TikTok: '{titolo}' mandato a Buffer (post {post}), " + ("NOTIFICA da finire nell'app" if notifica else (f"esce {when.isoformat()}" if when else "esce subito")))
 
 if __name__ == "__main__":
     main()

@@ -1,7 +1,8 @@
 name: TikTok adesso
 
 # Manda a TikTok (Buffer) solo il video indicato in da-caricare/tiktok.json, senza ricaricarlo su YouTube.
-# Campi: file, titolo, tag, ora (vuoto = subito, "AAAA-MM-GG HH:MM" Zurigo), copertina (facoltativa).
+# Campi: file, titolo, tag, ora (vuoto = subito, "AAAA-MM-GG HH:MM" Zurigo), copertina (facoltativa),
+# notifica (true = Buffer manda solo una notifica sul telefono e il post si finisce nell'app TikTok, es. per aggiungere la canzone).
 on:
   push:
     paths: ["da-caricare/tiktok.json"]
@@ -27,4 +28,4 @@ jobs:
           # "3d:<ramo>:<percorso>" = file dal repo privato Motore-3D (clipping/prendi.py)
           FILE=$(python -m clipping.prendi "$(jq -r '.file' $j)"); COP=$(python -m clipping.prendi "$(jq -r '.copertina // ""' $j)")
           python -m clipping.tiktok --file "$FILE" --titolo "$(jq -r '.titolo' $j)" --tag "$(jq -r '.tag // ""' $j)" \
-            --ora "$(jq -r '.ora // ""' $j)" --copertina "$COP"
+            --ora "$(jq -r '.ora // ""' $j)" --copertina "$COP" $( [ "$(jq -r '.notifica // false' $j)" = true ] && echo --notifica )
