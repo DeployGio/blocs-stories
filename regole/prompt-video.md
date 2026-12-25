@@ -116,3 +116,6 @@ Ogni video nuovo deve essere almeno così, con ZERO errori, e aggiungere qualcos
 - Camere lontane su set finiti (Onigashima, Marineford): il pavimento finisce e sotto diventa bianco: camera più vicina + `ritratto = true`.
 - Vapore/effetti davanti ai primi piani a metà intensità, sennò la faccia si sbiadisce.
 
+- MAI abbassare `root.position.y` sotto 0 per inginocchiare o accucciare: le gambe entrano nel pavimento (Gio 25/12 14:14). Solo `crouch()` con i piedi a terra (root.y = 0) e poca inclinazione.
+- Nomi importanti nell'intro (es. "Monkey D. Luffy" = "Mànki Dì Làffi"): controllare la pronuncia in pronuncia.json prima della voce.
+- Finale: una DOMANDA sul personaggio legata alla sua storia (Luffy: "Secondo te diventerà davvero il Re dei Pirati, come aveva promesso? Scrivilo nei commenti."), con la casella dei commenti che scrive una risposta.
