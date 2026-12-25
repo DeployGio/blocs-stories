@@ -88,3 +88,17 @@ Ogni video nuovo deve essere almeno così, con ZERO errori, e aggiungere qualcos
 - Mandare a Gio come PROVA (anche versione senza musica se serve), aggiornare `registro.md` e la memoria.
 - Pubblicare SOLO col sì di Gio, SEMPRE con copertina (quella di Gio), su YouTube e TikTok.
 - TikTok massimo 5 hashtag. Se si ripubblica, togliere il vecchio TikTok con `annulla.json` così non esce due volte.
+
+## 11. Video speciale "da 1 milione" (Gio 25/12, primo: Rufy02)
+- Da ora si può postare UN video al giorno su Story Channel, ma fatto benissimo. Durata circa 1:30.
+- Facce e corpi che SOMIGLIANO al personaggio (tutti, anche secondari ed evoluzioni): in carta.ts il campo `op` (DisegnoOP)
+  dà a ognuno occhi propri (tondi, grandi, stretti, assonnati, severi, felini), naso, bocca (ghigno, sorrisetto, smorfia, labbrone),
+  sopracciglia, forma del mento, segni (cicatrice, ustione, rughe, lentiggini) e proporzioni (testa, gambe, spalle).
+  Esempio: src/personaggi/rufy2/cast.ts. Le trasformazioni (Gear 4 ecc.) cambiano anche la sagoma (più largo, più alto).
+- Storia in proporzione: ogni tappa importante e ogni evoluzione del personaggio ha la sua scena, con i personaggi chiave presentati.
+- Strati 2D davanti e dietro (petali, foglie, braci, spruzzi, pioggia, cenere, luci): PICCOLI, vicini solo ai lati, mai sulle facce.
+  Le particelle additive grandi sbiancano tutta l'immagine: tenerle minuscole.
+- Fisica da anime: schiaccia e allunga quando atterrano o colpiscono, cappello che rimbalza, nessuno sta dritto come un palo
+  (gambe larghe, peso che si sposta, busto e testa inclinati).
+- Popup e scritte in alto o piccoli in basso (nomi della ciurma piccoli sotto i sottotitoli), mai sopra le facce.
+- Luce delle scene: tinte forti solo dove servono (guerra, notte); nelle scene chiare tinta bassa, sennò tutto bianco.
