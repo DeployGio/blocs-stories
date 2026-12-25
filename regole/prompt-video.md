@@ -59,6 +59,9 @@ Ogni video nuovo deve essere almeno così, con ZERO errori, e aggiungere qualcos
 - **Presentazioni** (REGOLA Gio 24/12 18:52): NON per forza un riquadro/tessera. La presentazione del protagonista deve richiamare il SUO anime nel modo che gli sta meglio (un oggetto, un effetto, una scena tipica, un simbolo che si forma...); dopo WANTED, licenza e fascicolo basta riquadri uguali. Prima regola storica: il protagonista con la grafica del suo anime (One Piece = WANTED, Jujutsu = talismani, Naruto = coprifronte, Hunter x Hunter = licenza, Attack on Titan = fascicolo del Corpo di Ricerca con le Ali della Libertà e il sigillo di ceralacca, stile "ali"). La grafica è RICCA come un oggetto vero (Gio 24/12 sulla licenza di Kurapika): disegni sottili d'oro tipo banconota, doppia cornice con angoli decorati, foto incorniciata, riflesso che passa, scintille quando si ferma, scritte e numeri ben leggibili. La foto dentro NON troppo zoomata: mezzo busto con un po' di sfondo dietro, mai solo la faccia tagliata. I personaggi secondari con la presentazione "generico" (bande nere, riflesso, nome grande + ruolo) nel LORO colore.
 - Effetti 2D anime dove servono (aure dietro il personaggio, sfere, colpo da anime in bianco e nero, petali, scintille).
 - **Giganti e cose enormi** (Eren 24/12): si scalano a metri veri con gig() di Eren01 (fuori da interi() e dal controllo "sotto terra"), camera bassa e LONTANA; in verticale il campo è stretto, quindi i giganti vanno vicini tra loro (x ±7 a 50 m). Chi sta dietro un muro alto si vede solo con la camera lontana (sennò il muro copre la testa). Vapore = vapore(), fulmine della trasformazione = fulmine() (Eren01.tsx); volo coi cavi = Cavo + sbuffi di gas.
+- **Presentazione "senza riquadro" fatta bene** (Rufy 25/12): un oggetto del personaggio che entra in scena e lo presenta (il cappello di paglia che cade e si posa in testa), la bandiera della ciurma che si apre dietro, il nome con le lettere che si muovono come il suo potere (RUFY di gomma che rimbalza) e la taglia che sale fino alla cifra vera. Ogni protagonista nuovo ha la sua idea così, mai copiata da un altro video.
+- **Trasformazioni a tappe** (Rufy 25/12): se il personaggio ha forme diverse (Gear 2, Gear 5...) ognuna con il suo modello (colore pelle, capelli, vestiti, occhi), il suo effetto (vapore rosa, nuvole bianche attorno alle spalle, MAI davanti alla faccia) e il suo suono.
+- **Camera e cose lontane**: il punto guardato dalla camera va vicino ai personaggi (non sul palazzo in fondo), sennò quando la camera si allarga per farli stare interi scappa lontanissimo e metà schermo diventa pavimento vuoto.
 - Aure LEGGERE (forza ~0,2) + luce colorata: un'aura forte su un personaggio in piedi sembra un mantello o una gonna. Luce rossa sugli occhi debole (sennò brucia tutta la faccia).
 
 ## 7. Inquadrature (zero errori)
@@ -66,6 +69,7 @@ Ogni video nuovo deve essere almeno così, con ZERO errori, e aggiungere qualcos
 - Piedi mai dentro il pavimento (personaggi alzati di 0,06; i giganti un po' di più).
 - Nessuno coperto da un altro personaggio o da un oggetto. Niente personaggi accavallati.
 - Oggetti in mano nei primi piani: vicino alla faccia.
+- Chi "crolla in ginocchio" visto di fronte sembra in piedi: abbassarlo con le gambe che spariscono sotto il bordo, busto inclinato in avanti, camera un po' di lato.
 - Scritte e presentazioni mai sopra le facce.
 
 ## 8. Audio
