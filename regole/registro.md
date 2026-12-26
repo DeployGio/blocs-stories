@@ -22,3 +22,4 @@
 
 Uscite 24/12 (ok di Gio, In this town, copertine di Gio): Chopper prova 4 alle 10:00 (YouTube S24vZ9Pd6bc + TikTok), Naruto prova 2 alle 14:00 (YouTube J0ppEPxqnvk + TikTok), Gojo prova 5 alle 18:00 (YouTube hfb2b5At7xg + TikTok).
 Chopper 24/12 03:55 (Gio: pronunce sbagliate tipo "sparano"): voce rifatta con le pronunce giuste e sottotitoli con ! e ?, ricaricato per le 10:00 (YouTube fw4HhlGMR2Q + TikTok Buffer 6b2c89cfcf4001168b4d3e25). Vecchio TikTok tolto; il vecchio YouTube S24vZ9Pd6bc lo toglie Gio.
+| 26/12/2026 | Monkey D. Luffy (BASE NUOVA) | One Piece (porto di sera con lanterne, mare in tempesta, arena, Marineford, giungla, Onigashima) | Ha perso tutto, tranne il sorriso: Monkey D. Luffy. | Canzone di Gio "do i clench my fists" bassa | PROGRAMMATO 26/12 9:00 (YouTube 9iExv8XXTiM + TikTok Buffer 6b2f14f41190b2fe84d20aff), 87,6 s, 94 stacchi, personaggi di sempre nei mondi e nella regia nuovi; copertina fatta da noi |
