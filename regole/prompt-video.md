@@ -135,3 +135,108 @@ Gio ha scelto questa grafica (prova Chopper fatta con Fable: "ci siamo quasi") e
 - Disegni: contorno spesso caldo, ombra netta, riflessi lucidi; mondo sfocato dietro e personaggi nitidi; bagliore leggero.
 - Prove senza musica di sottofondo, salvo che Gio la chieda.
 - Controllo obbligatorio: 3 foto per scena prima del render (personaggi interi nello schermo, scritte non tagliate, niente sopra la faccia).
+
+## 15. BASE del 26/12 (Luffy "personaggi di sempre prova 2" + Killua prova 3 + Piccolo): quello che ha funzionato, da rifare SEMPRE
+Gio 26/12: "questa è la BASE", "quelli di Killua e Luffy sono quelli fatti bene: hai adattato tutto al suo mondo". Ogni video nuovo parte da qui e non scende mai sotto ("non posso postare un video se quello di prima è fatto meglio").
+
+### Cosa è la base
+- Personaggi = quelli VERI di sempre (classe `Carta` del motore, cast in `src/personaggi/<nome>/cast.ts`) messi come pezzi 3D illuminati dal mondo (`vecchi.js`, `setVett(true)`): niente imitazioni disegnate, niente chibi, niente "foglio incollato".
+- Mondi nuovi con modelli 3D pronti CC0 (Kenney in `/tmp/kn/x`, `mod()`), pieni di dettagli vicino all'azione, luci, nebbia colorata, atmosfera dietro e davanti. Un colore forte per scena.
+- Voce veloce "RV" (`PAUSA=0.14 MAXSIL=0.2`), durata 1:20-1:30, circa 1 stacco al secondo (80-100 inquadrature), 2-4 inquadrature per frase.
+- Un oggetto grande disegnato o un'idea visiva per OGNI frase (metafora: braccia che si incrociano, vestito cucito, Terra con la corona sbarrata).
+
+### TUTTO adattato al mondo del personaggio (non riusare gli schemi di un altro anime)
+- Presentazione del protagonista fatta con un oggetto del SUO anime: Luffy = manifesto WANTED, Killua = Licenza da Hunter, Piccolo = lettore di potenza (scouter) che lo inquadra. I secondari non si presentano.
+- All'inizio la SUA mossa speciale fatta al meglio (Piccolo: Cannone Speciale con carica, raggio 3D e spirale 2D).
+- Mondi, oggetti, suoni, scritte, transizioni: tutti del suo anime (Piccolo: rocce a strati, castello del Grande Mago, ring del Torneo, Namek, Santuario di Dio, case a cupola; capsule Saiyan, sfere del drago, Shenron).
+- Finale = una domanda sul personaggio, da scrivere nei commenti.
+
+### Transizioni (Gio 26/12: "fighe", basate su quello che SUCCEDE)
+- Ogni transizione nasce da un oggetto o da un'azione della storia in quel momento: la camera parte da lontano, entra nell'oggetto e la scena dopo ESCE da lì (copertura con un BUCO a forma dell'oggetto che si apre: `copK`, tabella `TRP`/`TRK` + `extraOv`).
+- Esempi fatti: Luffy = lacrima, cappello, frutto/cassa, gomma. Killua = licenza, goccia, artigli (UNA volta sola, nel momento in cui colpisce davvero e graffia anche lo schermo), ago, fulmine, yo-yo, porta, foglia. Piccolo = scouter, uovo che si schiude, gong del torneo, capsula Saiyan, spirale del Cannone, mantello, mela, sfera del drago, nuvola del Santuario, gemma del turbante.
+- Mai la stessa transizione troppe volte. Zoom di camera dentro/fuori a ogni transizione, panoramica a schiaffo (`WHIP`) su qualche stacco.
+
+### Regia
+- Pochi primi piani (massimo 6-8 in tutto il video), a MEZZO BUSTO e CENTRATI (scala 1.75, y 900): mai la faccia troppo vicina o di lato.
+- Variare come si filma: basso, alto, orbita, carrello, indietro, dutch, crash zoom, profilo, drone, salita, campo largo (`camS`). Mai due inquadrature uguali di fila.
+- Personaggi interi dalla testa ai piedi (tranne i primi piani voluti), piedi a terra, sottotitoli a 3/4 dello schermo, scritte massimo font 215.
+- Espressioni che cambiano in TUTTO il video e dentro l'inquadratura (`AUTOE` per i principali + espressioni scritte a mano nei momenti forti).
+- Energie, aure, onde: SEMPRE misto 3D + 2D nello stesso effetto (volume/luce 3D nel mondo + fiamme, lampi, spirali e linee 2D disegnate).
+- Combattimenti e corse curati, 3D + 2D: scambio di colpi (`scambioK`), colpo con preparazione, scia, impatto e nemico che vola (`colpoK`), polvere ai piedi nelle corse.
+- Essere ORIGINALI in ogni dettaglio: provare idee nuove a ogni video (gli esempi di Gio servono per ispirarsi, non per copiarli).
+
+### Audio
+- Canzone di sottofondo che SI SENTE bene: volume 0.52 con abbassamento leggero sotto la voce (circa -5 dB sotto la voce). Gio l'ha chiesta più forte due volte.
+- Voci e suoni VERI dell'anime SEMPRE (myinstants.com), a pezzetti corti: dire a Gio quali e a che secondo. Non li si può ascoltare: si scelgono dal titolo e dalla durata.
+- Tanti effetti: uno a ogni stacco + passi + colpi + suoni delle transizioni (circa 300 per video).
+- Se cambia solo l'audio NON si rifà il video (`ffmpeg -c:v copy`).
+
+### Trappole viste (Killua e Piccolo)
+- Effetti 2D sopra il personaggio (fiamme d'aura piene, lampi bianchi ripetuti) lo sbiadiscono: fiamme nello strato `c.mid` (dietro), lampo d'impatto solo una volta sul colpo, mai in un ciclo.
+- Gusci d'aura 3D quasi trasparenti e DIETRO al personaggio; niente luci puntuali che restano accese da un'inquadratura all'altra.
+- Personaggi sdraiati: opzione `rz: 1.45` (ruota attorno ai piedi: passare x = centro + metà altezza); la posa `caduto` da sola resta in piedi.
+- Oggetti d'arredo a meno di 3 metri dal centro finiscono davanti alla camera.
+- Video verticale = campo stretto: due personaggi lontani (più di 1,5 m dal centro) escono dai bordi; allontanare la camera o avvicinarli.
+- Controllare OGNI inquadratura con le foto (foglio) e ogni transizione con due fotogrammi prima del render.
+
+## 16. LISTA DI CONTROLLO OBBLIGATORIA (Gio 26/12: "non dimenticare mai nessun dettaglio")
+Si rilegge PRIMA di cominciare e si spunta voce per voce PRIMA di consegnare. Nel messaggio di consegna si scrive cosa è stato fatto per ogni gruppo e cosa manca: se una voce non è fatta, lo si dice chiaro. Ogni giudizio nuovo di Gio diventa SUBITO una voce di questa lista.
+
+**Storia e format**
+- [ ] Durata 1:20-1:30, voce veloce, frasi corte, circa 1 stacco al secondo
+- [ ] Apertura con la mossa speciale del personaggio, fatta al meglio
+- [ ] Presentazione del solo protagonista con un oggetto del SUO anime; secondari non presentati
+- [ ] Tono chiesto da Gio (es. triste) rispettato in racconto, colori e musica
+- [ ] Finale con una domanda da commentare; nomi pronunciati all'italiana (pronuncia.json)
+
+**Personaggi**
+- [ ] Personaggi veri di sempre (Carta), curati e riconoscibili, evoluzioni comprese
+- [ ] Interi dalla testa ai piedi, piedi a terra, mai tagliati ai bordi né sotto i sottotitoli
+- [ ] Espressioni che cambiano in tutto il video e dentro le inquadrature
+
+**Mondo**
+- [ ] Ogni luogo è del SUO anime, con modelli 3D pronti e pieno di oggetti vicino all'azione
+- [ ] Dettagli 2D disegnati SOPRA il 3D (ciuffi, fiori, sassi, crepe, torce, stendardi, nuvole da fumetto: `dett2`)
+- [ ] Atmosfera in ogni scena, adatta al luogo (polvere, braci, foschia, raggi di luce, bolle, coriandoli: `atmoP` + `ATMO`)
+- [ ] Un colore forte per scena, luci e ombre, niente mondi "giocattolo"
+
+**Regia**
+- [ ] Massimo 6-8 primi piani, a mezzo busto e centrati
+- [ ] Inquadrature varie (basso, alto, orbita, carrello, drone, crash zoom, profilo...), mai due uguali di fila
+- [ ] Un'idea visiva o un oggetto grande disegnato per ogni frase
+- [ ] Come nella scena del frutto di Luffy (Gio 26/12 13:01: "proprio figa"): la camera si SPOSTA dentro ogni inquadratura (si avvicina, scivola, gira), ogni frase è una piccola sequenza causa-effetto di 3-4 inquadrature
+- [ ] I personaggi RECITANO: gesticolano, muovono testa e occhi, cambiano espressione a metà inquadratura, si schiacciano e si allungano sui colpi di scena (`recita` + `shP`)
+
+**Transizioni**
+- [ ] Ognuna nasce da un oggetto o da un'azione di QUEL momento della storia, e la scena dopo esce da lì
+- [ ] Ingegnose e tutte diverse (vetro che va in frantumi, uovo che si spacca, schermo che brucia, morsi...), mai la stessa due volte
+- [ ] Controllate con due fotogrammi ciascuna
+
+**Effetti e animazioni**
+- [ ] Aure DISEGNATE bene: fiamma a più strati dietro al personaggio, anello a terra, sassi che salgono, scintille, saette (`auraP`), più luce 3D
+- [ ] Energie, raggi e colpi sempre misto 3D + 2D (raggio con anelli, onde d'urto `onda3`, detriti `detriti3`, colonne di luce)
+- [ ] Combattimenti e corse spettacolari: preparazione, scia, impatto, nemico che vola, sparizioni, polvere
+- [ ] Niente effetto che sbiadisce o copre il personaggio; niente lampi che lampeggiano in ciclo
+
+**Audio**
+- [ ] Versi e voci VERI del personaggio (pacchetto voci / myinstants), a pezzetti corti: controllare lingua e contenuto col riconoscimento vocale (faster-whisper) e dire a Gio quali e a che secondo
+- [ ] Suoni veri dell'anime per colpi, raggi, aure, teletrasporti
+- [ ] Un effetto a ogni stacco + passi + colpi + suoni delle transizioni
+- [ ] Canzone chiesta da Gio, che si sente bene (volume 0.52 con abbassamento leggero)
+
+**Prima di consegnare**
+- [ ] Foglio con le foto di OGNI inquadratura guardato e corretto
+- [ ] Foglio del video finito guardato
+- [ ] Confronto col video precedente: questo non deve essere fatto peggio in nessun punto
+- [ ] Mai pubblicare senza il sì di Gio; file in project-files; difetti noti detti chiaramente
+- [ ] Regole e questa lista aggiornate con le novità; memoria aggiornata
+
+**Aggiunte del 26/12 pomeriggio (Piccolo prova 5, approvata e pubblicata)**
+- [ ] METODO: prima una prova dei primi 10 secondi, mandata a Gio; solo dopo il resto del video
+- [ ] Ogni frase scritta come una piccola sequenza sua (non uno strato uguale per tutto il video); VARIARE le idee, mai la stessa per tutto il video
+- [ ] Personaggi grandi e in scorcio quando serve, mani e oggetti giganti disegnati, camera che parte da terra o da dietro e si allontana; MAI il primissimo piano con la faccia che riempie lo schermo
+- [ ] Modelli 3D curati per gli oggetti importanti (es. `pianeta3` in progetti/vettoriale/piccolo/p5.js: pianeta a pezzi di roccia che si crepa di magma; palette terra/roccia/namek/luna/uovo)
+- [ ] Luoghi curati in TUTTI i mondi (`curaC`: suolo dipinto, crepe accese, centinaia di sassi, creste o città lontane); mondo nuovo fatto apposta per ogni personaggio
+- [ ] Lotte: i personaggi si colpiscono DAVVERO (`lottaV`: rincorsa, pugno o calcio che arriva sull'altro, testa che scatta, volo, schianto); non in ogni scena, ma dove c'è un combattimento
+- [ ] La voce si capisce sempre: effetti a circa 0.38 e abbassati sotto la voce, voce x1.25, canzone 0.45 con abbassamento
+- [ ] Se cambia solo un pezzo, rifare solo quei fotogrammi e non toccare il resto che è già approvato
